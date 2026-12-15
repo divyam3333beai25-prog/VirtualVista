@@ -7,42 +7,51 @@ import Breadcrumbs from "../components/Breadcrumbs";
 // File: src/pages/About.jsx
 // Syllabus Reference: Lectures 1-72 Full Alignment & Architecture Documentation
 // Chitkara University Front End Engineering-II (25CSE0203)
-// Evaluation-II Rubrics:
-// 1. React-Navigation layout and page structure (7-8 marks)
-// 2. Context API and State architecture in React apps (6-8 marks)
-// 3. Intro to Redux Toolkit (3-5 marks)
-// 4. Form handling in React (3-4 marks)
-// Total Viva & Project Work: 25 marks + Presentation: 5 marks = 30 marks
+// Final Project Evaluation-III Rubrics (Total: 40 Marks):
+//   Component 1: Project Presentation — 5 Marks
+//   Component 2: Project Work and Viva-Voce — 35 Marks:
+//     1. UI Design, Responsive Styling & Core JavaScript (Max: 8 Marks)
+//     2. React Architecture, Components, Routing & State Management (Max: 10 Marks)
+//     3. REST API Integration & Asynchronous Workflows (Max: 5 Marks)
+//     4. Testing, Code Quality, GitHub Practices & Deployment (Max: 7 Marks)
+//     5. Individual Technical Viva and Contribution (Max: 5 Marks)
 // ============================================================================
 
-const evaluationIIRubrics = [
+const evaluationIIIRubrics = [
   {
-    criteria: "1. React-Navigation layout & page structure",
-    marks: "7–8 Marks (Excellent)",
+    criteria: "1. UI Design, Responsive Styling & Core JavaScript",
+    marks: "7–8 Marks (Max: 8)",
     description:
-      "Deep understanding of client-side routing, multi-page SPA layout shell, dynamic routes (:id with useParams), nested sub-routes (<Outlet /> & useOutletContext), breadcrumbs navigation, protected routes (<ProtectedRoute />), query parameter synchronization (useSearchParams), and 404 wildcard catch-all.",
-    files: "src/App.jsx, src/components/Navbar.jsx, src/components/Breadcrumbs.jsx, src/pages/Destination.jsx, src/pages/destination-tabs/*"
+      "Semantic HTML5 (<header>, <nav>, <main>, <section>, <article>, <aside>, <footer>) and CSS3 (Box Model, Flexbox, CSS Grid, mobile-first media queries, dark/light theme variables). Strong ES6+ fundamentals: ESM modules, arrow functions, destructuring, spread/rest, Promises, async/await, array methods (map/filter/reduce/Set), and clean DOM/event handling.",
+    files: "index.html, src/index.css, src/pages/Home.jsx, src/data/destinations.js"
   },
   {
-    criteria: "2. Context API & State architecture",
-    marks: "6–8 Marks (Excellent)",
+    criteria: "2. React Architecture, Components, Routing & State Management",
+    marks: "8–10 Marks (Max: 10)",
     description:
-      "Demonstrates excellent command on React State Architecture: Local state (useState) for form inputs and toggles, Shared state via lifting, and Context API for global low-frequency updates (ThemeContext for dark/light themes, AuthContext for authentication session, ToastContext for accessible alerts). Defends when to use Context vs Redux.",
-    files: "src/context/AuthContext.jsx, src/context/ThemeContext.jsx, src/context/ToastContext.jsx, src/hooks/useAuth.js, src/hooks/useTheme.js"
+      "Functional components, JSX, props composition, and core/performance hooks (useState, useEffect, useRef, useMemo, useCallback). Dynamic & nested routing (/destination/:id with <Outlet /> & useOutletContext, /quiz/:id, <ProtectedRoute />, useSearchParams, 404). Multi-tier state: Context API (AuthContext, ThemeContext, ToastContext) + Redux Toolkit (cartSlice with Immer & checkoutBooking thunk) + controlled forms with touched/regex/date validation.",
+    files: "src/App.jsx, src/context/*, src/redux/*, src/pages/Destination.jsx, src/pages/BookTrip.jsx, src/components/forms/*"
   },
   {
-    criteria: "3. Intro to Redux Toolkit (RTK)",
-    marks: "3–5 Marks (Excellent)",
+    criteria: "3. REST API Integration & Asynchronous Workflows",
+    marks: "4–5 Marks (Max: 5)",
     description:
-      "Effective implementation of Redux Toolkit (@reduxjs/toolkit & react-redux). Centralized store with configureStore(), cartSlice created with createSlice(), immutable state transitions powered by Immer, custom selectors for subtotal and promo discounts, and async thunk checkoutBooking with pending/fulfilled/rejected lifecycle states.",
-    files: "src/redux/store.js, src/redux/slices/cartSlice.js, src/redux/hooks.js, src/pages/Cart.jsx, src/pages/destination-tabs/DestinationToursTab.jsx"
+      "Live Open-Meteo REST API integration using native fetch() with async/await and AbortController cleanup. Clearly handles all four UI states—loading, success (current conditions + 3-day outlook), empty (missing coordinates or empty payload), and error—with interactive Retry/Refresh support.",
+    files: "src/hooks/useWeather.js, src/components/WeatherWidget.jsx, src/pages/destination-tabs/DestinationWeatherTab.jsx"
   },
   {
-    criteria: "4. Form handling in React",
-    marks: "3–4 Marks (Excellent)",
+    criteria: "4. Testing, Code Quality, GitHub Practices & Deployment",
+    marks: "6–7 Marks (Max: 7)",
     description:
-      "Comprehensive usage of controlled components, reusable form input library (InputField, SelectField, TextareaField, CheckboxField), multi-layer validation strategies (touched on blur, instant error clearing on change, submit validation), regex email/phone patterns, and cross-field date comparisons.",
-    files: "src/pages/BookTrip.jsx, src/components/forms/InputField.jsx, src/components/forms/SelectField.jsx, src/components/forms/TextareaField.jsx, src/components/forms/CheckboxField.jsx"
+      "Automated unit, integration, and UI tests using Vitest + React Testing Library (cartSlice reducers/selectors/async thunk, WeatherWidget REST states, BookTrip validation, Explore filtering). Production optimizations via React.lazy() + <Suspense> route code splitting, React.memo component memoization, oxlint checks, modular folder structure, GitHub history, and Vercel/Netlify SPA deployment config.",
+    files: "src/test/*.test.js(x), src/App.jsx, src/components/PageLoader.jsx, vercel.json, public/_redirects"
+  },
+  {
+    criteria: "5. Individual Technical Viva and Contribution",
+    marks: "4–5 Marks (Max: 5)",
+    description:
+      "Every team member independently explains their assigned modules, architectural trade-offs (Context API vs Redux Toolkit, lazy loading vs eager landing, AbortController cleanup), and live code workflow during the viva-voce.",
+    files: "PROJECT_EVALUATION_III_VIVA_GUIDE.md, README.md"
   }
 ];
 
@@ -63,7 +72,7 @@ const fullSyllabusModules = [
     lectures: "Lectures 13–18",
     title: "ES6+, Async/Await & Browser Storage",
     topics:
-      "Destructuring, spread/rest, arrow functions, ESM modules, Promises, async/await, native fetch() for Open-Meteo REST API, localStorage synchronization, interactive checklist."
+      "Destructuring, spread/rest, arrow functions, ESM modules, Promises, async/await, native fetch() with AbortController for Open-Meteo REST API, localStorage synchronization, interactive checklist."
   },
   {
     lectures: "Lectures 19–24",
@@ -79,9 +88,9 @@ const fullSyllabusModules = [
   },
   {
     lectures: "Lectures 31–36",
-    title: "React Hooks, Custom Hooks & Prop Drilling Prevention",
+    title: "React Hooks, Custom Hooks & Optimization",
     topics:
-      "useState, useEffect (REST data fetching & timers), useRef (DOM focus & scroll), useMemo (memoized filters), useCallback, custom hooks (useLocalStorage, useWeather, useDebounce)."
+      "useState, useEffect (REST fetching & cleanup), useRef (DOM focus & scroll), useMemo, useCallback, React.memo, custom hooks (useLocalStorage, useWeather, useDebounce)."
   },
   {
     lectures: "Lectures 37–42",
@@ -91,15 +100,15 @@ const fullSyllabusModules = [
   },
   {
     lectures: "Lectures 43–48",
-    title: "Navigation Layout, Page Structure & Multi-Page SPA",
+    title: "Navigation Layout, Page Structure & Code Splitting",
     topics:
-      "Multi-page SPA architecture, persistent layout shell, active route highlights, breadcrumb navigation (Breadcrumbs.jsx), route transitions, scroll-to-top restoration."
+      "Multi-page SPA architecture, React.lazy() & <Suspense> route code splitting, persistent layout shell, active route highlights, breadcrumbs (Breadcrumbs.jsx), scroll-to-top restoration."
   },
   {
     lectures: "Lectures 49–54",
     title: "Context API, State Architecture & Redux Toolkit",
     topics:
-      "Global vs local state, state architecture in React, Context API (AuthContext, ThemeContext, ToastContext), Intro to Redux Toolkit (@reduxjs/toolkit, configureStore, createSlice, Immer, createAsyncThunk, selectors)."
+      "Global vs local state, Context API (AuthContext, ThemeContext, ToastContext), Redux Toolkit (@reduxjs/toolkit, configureStore, createSlice, Immer, createAsyncThunk, selectors)."
   },
   {
     lectures: "Lectures 55–60",
@@ -115,14 +124,14 @@ const fullSyllabusModules = [
   },
   {
     lectures: "Lectures 67–72",
-    title: "Consuming REST APIs, Debounce, Pagination & CRUD Workflows",
+    title: "REST APIs, Testing, Debounce, Pagination & Deployment",
     topics:
-      "Consuming third-party REST APIs (Open-Meteo), loading/error/success states, unmount cleanup, search debouncing (useDebounce), client-side catalog pagination."
+      "Open-Meteo REST API (loading/success/empty/error + retry), search debouncing (useDebounce), catalog pagination, Vitest + React Testing Library test suite, Vercel/Netlify SPA deployment."
   }
 ];
 
 function About() {
-  const [activeTab, setActiveTab] = useState("rubrics"); // "rubrics" | "syllabus" | "architecture"
+  const [activeTab, setActiveTab] = useState("rubrics"); // "rubrics" | "architecture" | "syllabus"
 
   return (
     <div className="about-page-container">
@@ -132,12 +141,11 @@ function About() {
         <Breadcrumbs />
 
         <header className="page-header">
-          <p className="section-label">CHITKARA UNIVERSITY • 25CSE0203</p>
-          <h1>Project-Based Evaluation-II Guide</h1>
+          <p className="section-label">CHITKARA UNIVERSITY • 25CSE0203 • FINAL EVALUATION</p>
+          <h1>Project Evaluation-III Guide (40 Marks)</h1>
           <p>
-            VirtualVista is engineered to demonstrate complete mastery of the
-            72-lecture Front End Engineering-II curriculum and score 30/30 across
-            all Project Evaluation-II rubrics.
+            VirtualVista is engineered for the Final Project Viva (Evaluation-III), covering all
+            5 Project Work &amp; Viva rubrics (35 Marks) and Presentation rubrics (5 Marks).
           </p>
         </header>
 
@@ -150,7 +158,7 @@ function About() {
             role="tab"
             aria-selected={activeTab === "rubrics"}
           >
-            📋 Project Evaluation-II Rubrics (25 Marks)
+            📋 Evaluation-III Rubrics (40 Marks)
           </button>
           <button
             type="button"
@@ -159,7 +167,7 @@ function About() {
             role="tab"
             aria-selected={activeTab === "architecture"}
           >
-            🏛️ State Architecture & Tech Stack
+            🏛️ Architecture, Testing &amp; Optimization
           </button>
           <button
             type="button"
@@ -172,25 +180,25 @@ function About() {
           </button>
         </div>
 
-        {/* TAB 1: RUBRICS (COMPONENT 2: 25 MARKS) */}
+        {/* TAB 1: RUBRICS (COMPONENT 1: 5 MARKS + COMPONENT 2: 35 MARKS = 40 MARKS) */}
         {activeTab === "rubrics" && (
-          <section className="rubrics-section" aria-label="Evaluation-II Rubrics">
+          <section className="rubrics-section" aria-label="Evaluation-III Rubrics">
             <div className="rubrics-intro-banner">
               <div>
-                <h2>Evaluation Component 2: Project Work and Viva (25 Marks)</h2>
+                <h2>Evaluation Component 2: Project Work and Viva-Voce (35 Marks)</h2>
                 <p>
-                  Every criterion from the university rubric is mapped directly to our
-                  codebase implementation:
+                  Every criterion from the Final Project Evaluation-III rubric mapped directly to
+                  VirtualVista&apos;s verified implementation:
                 </p>
               </div>
               <div className="total-marks-badge">
-                <span>Total Weightage</span>
-                <strong>25 Marks</strong>
+                <span>Final Total</span>
+                <strong>40 Marks (35 + 5)</strong>
               </div>
             </div>
 
             <div className="rubrics-cards-grid">
-              {evaluationIIRubrics.map((r, idx) => (
+              {evaluationIIIRubrics.map((r, idx) => (
                 <article key={idx} className="rubric-card">
                   <div className="rubric-header">
                     <h3>{r.criteria}</h3>
@@ -206,89 +214,116 @@ function About() {
             </div>
 
             <div className="presentation-rubric-card">
-              <h3>Evaluation Component 1: Presentation (5 Marks)</h3>
+              <h3>Evaluation Component 1: Project Presentation (5 Marks)</h3>
               <div className="presentation-criteria-row">
                 <div className="pres-item">
-                  <strong>Understanding & Communication (2 Marks)</strong>
-                  <p>Clear walkthrough of architecture, component hierarchy, and design decisions.</p>
+                  <strong>Understanding &amp; Communication (Max: 2 Marks)</strong>
+                  <p>
+                    Clearly explains problem statement, objectives, major features, technology
+                    choices, and workflow; answers technical questions accurately.
+                  </p>
                 </div>
                 <div className="pres-item">
-                  <strong>Clarity & Organization (2 Marks)</strong>
-                  <p>Structured live demo flow: Explore → Tours → Redux Cart → Validation Form.</p>
+                  <strong>Clarity, Organization &amp; Demonstration (Max: 2 Marks)</strong>
+                  <p>
+                    Logical live walkthrough: Home → Explore → Destination &amp; Live Weather →
+                    Redux Cart → Validated Booking Form → Tests &amp; Build.
+                  </p>
                 </div>
                 <div className="pres-item">
-                  <strong>Engagement & Enthusiasm (1 Mark)</strong>
-                  <p>Passionate explanation of real-world frontend engineering practices.</p>
+                  <strong>Engagement &amp; Professionalism (Max: 1 Mark)</strong>
+                  <p>
+                    Confident delivery, active audience engagement, and professional conduct.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="eval-notes-card">
+              <h3>Important Evaluation-III Guidelines</h3>
+              <div className="eval-notes-grid">
+                <div className="eval-note-item">
+                  <strong>Team-Based Evaluation</strong>
+                  Project remains team-based with clear individual ownership of assigned modules.
+                </div>
+                <div className="eval-note-item">
+                  <strong>Mandatory GitHub Repository</strong>
+                  Regular semester commits, clean folder structure, and deployment readiness.
+                </div>
+                <div className="eval-note-item">
+                  <strong>Attendance &amp; Originality</strong>
+                  Lab attendance is mandatory; every member must explain their code independently.
                 </div>
               </div>
             </div>
           </section>
         )}
 
-        {/* TAB 2: ARCHITECTURE & TECH STACK */}
+        {/* TAB 2: ARCHITECTURE, TESTING & PRODUCTION OPTIMIZATION */}
         {activeTab === "architecture" && (
           <section className="architecture-section" aria-label="Technical Architecture">
-            <h2>React State Architecture Breakdown</h2>
+            <h2>React Architecture, Testing &amp; Production Optimizations</h2>
             <p className="arch-subtext">
-              Demonstrating clear separation of concerns across local, shared, Context API, and Redux Toolkit state:
+              Demonstrating separation of concerns across local state, Context API, Redux Toolkit,
+              code-split routing, REST API state handling, and automated testing:
             </p>
 
             <div className="architecture-comparison-grid">
               <div className="arch-card">
-                <div className="arch-badge badge-local">Local State</div>
-                <h3>useState & useRef</h3>
+                <div className="arch-badge badge-local">Local State &amp; Memoization</div>
+                <h3>Hooks &amp; Render Optimization</h3>
                 <ul>
-                  <li>Controlled form inputs in <code>BookTrip.jsx</code></li>
-                  <li>Filter parameters and active tab indexes</li>
-                  <li>Search bar DOM focus reference via <code>useRef</code></li>
-                  <li>Chatbot auto-scrolling container reference</li>
+                  <li>Controlled form inputs &amp; validation in <code>BookTrip.jsx</code></li>
+                  <li>DOM focus &amp; auto-scroll via <code>useRef</code></li>
+                  <li><code>useMemo</code> &amp; <code>useCallback</code> for filtered/sorted lists</li>
+                  <li><code>React.memo</code> on <code>DestinationCard</code>, <code>RatingStars</code>, <code>WeatherWidget</code></li>
                 </ul>
               </div>
 
               <div className="arch-card">
-                <div className="arch-badge badge-context">Context API</div>
-                <h3>Theme, Auth & Toast</h3>
+                <div className="arch-badge badge-context">Context API &amp; REST</div>
+                <h3>Global UI + Async Weather</h3>
                 <ul>
-                  <li><strong>ThemeContext:</strong> Light/Dark mode state and CSS variable toggle</li>
-                  <li><strong>AuthContext:</strong> User authentication, session persistence</li>
-                  <li><strong>ToastContext:</strong> Global accessible notification dispatch</li>
-                  <li>Ideal for low-frequency global UI configurations</li>
+                  <li><strong>ThemeContext:</strong> Light/Dark CSS variable toggle</li>
+                  <li><strong>AuthContext:</strong> Session persistence &amp; <code>ProtectedRoute</code></li>
+                  <li><strong>ToastContext:</strong> Accessible global alerts</li>
+                  <li><strong>useWeather:</strong> Open-Meteo <code>fetch</code>, <code>AbortController</code>, loading/success/empty/error &amp; retry</li>
                 </ul>
               </div>
 
               <div className="arch-card">
-                <div className="arch-badge badge-redux">Redux Toolkit</div>
-                <h3>Centralized Store (@reduxjs/toolkit)</h3>
+                <div className="arch-badge badge-redux">Redux Toolkit &amp; Testing</div>
+                <h3>Store, Splitting &amp; Vitest + RTL</h3>
                 <ul>
-                  <li><strong>Store:</strong> Configured via <code>configureStore()</code></li>
-                  <li><strong>cartSlice:</strong> Trip experience tickets, quantity updates</li>
-                  <li><strong>Immer:</strong> Direct mutable syntax with immutable output</li>
-                  <li><strong>Async Thunk:</strong> <code>checkoutBooking</code> with lifecycle states</li>
-                  <li><strong>Selectors:</strong> Memoized totals, discounts, item counts</li>
+                  <li><strong>cartSlice:</strong> Immer reducers, selectors &amp; <code>checkoutBooking</code> thunk</li>
+                  <li><strong>Code Splitting:</strong> <code>React.lazy()</code> + <code>&lt;Suspense&gt;</code> route chunks in <code>App.jsx</code></li>
+                  <li><strong>Testing:</strong> Vitest + React Testing Library (<code>npm test</code>)</li>
+                  <li><strong>Deployment:</strong> SPA fallback rules in <code>vercel.json</code> &amp; <code>_redirects</code></li>
                 </ul>
               </div>
             </div>
 
             <div className="routing-architecture-card">
-              <h3>React Router 7 Navigation Architecture</h3>
+              <h3>React Router 7 Code-Split Navigation Architecture</h3>
               <p>
-                VirtualVista employs a hierarchical Single Page Application routing structure:
+                VirtualVista lazy-loads secondary routes and nested tabs on demand via{" "}
+                <code>React.lazy()</code> while keeping <code>/</code> eager for fast initial paint:
               </p>
               <div className="route-tree-display">
                 <div className="tree-node">/ (Home - Hero, Highlights, Platform Stats)</div>
-                <div className="tree-node">├── /explore (Catalog, Debounce, Filter, Sort, Pagination)</div>
-                <div className="tree-node">├── /book-trip (Reusable Forms, Real-Time Validation, Quote Estimator)</div>
-                <div className="tree-node">├── /cart (Redux Toolkit Shopping Cart & Async Checkout)</div>
-                <div className="tree-node">├── /favorites (Saved Destinations with localStorage)</div>
-                <div className="tree-node">├── /quiz/:id (Dynamic Knowledge Quiz with Timer)</div>
-                <div className="tree-node">├── /destination/:id (Dynamic Layout with Nested &lt;Outlet /&gt;)</div>
-                <div className="tree-child">├── index (Overview & 360° Tour)</div>
-                <div className="tree-child">├── /tours (Curated Packages & Redux Cart Action)</div>
-                <div className="tree-child">├── /weather (Live Open-Meteo REST API Fetch)</div>
-                <div className="tree-child">├── /itinerary (Interactive Travel Checklist)</div>
-                <div className="tree-child">└── /budget (Trip Cost Estimator)</div>
-                <div className="tree-node">├── /profile (Protected Route via &lt;ProtectedRoute /&gt;)</div>
-                <div className="tree-node">└── * (Wildcard 404 Catch-All Page)</div>
+                <div className="tree-node">├── /explore (Lazy: Catalog, Debounce, Filter, Sort, Pagination)</div>
+                <div className="tree-node">├── /book-trip (Lazy: Reusable Forms, Validation, Quote Estimator)</div>
+                <div className="tree-node">├── /cart (Lazy: Redux Toolkit Shopping Cart &amp; Async Checkout)</div>
+                <div className="tree-node">├── /favorites (Lazy: Saved Destinations with localStorage)</div>
+                <div className="tree-node">├── /quiz/:id (Lazy: Dynamic Knowledge Quiz with Timer)</div>
+                <div className="tree-node">├── /destination/:id (Lazy Layout with Nested &lt;Outlet /&gt;)</div>
+                <div className="tree-child">├── index (Lazy: Overview &amp; 360° Tour)</div>
+                <div className="tree-child">├── /tours (Lazy: Curated Packages &amp; Redux Cart Action)</div>
+                <div className="tree-child">├── /weather (Lazy: Live Open-Meteo REST API + 3-Day Forecast)</div>
+                <div className="tree-child">├── /itinerary (Lazy: Interactive Travel Checklist)</div>
+                <div className="tree-child">└── /budget (Lazy: Trip Cost Estimator)</div>
+                <div className="tree-node">├── /profile (Lazy + Protected via &lt;ProtectedRoute /&gt;)</div>
+                <div className="tree-node">└── * (Lazy: Wildcard 404 Catch-All Page)</div>
               </div>
             </div>
           </section>

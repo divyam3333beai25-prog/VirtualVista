@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import RatingStars from "./RatingStars";
 
@@ -78,4 +79,4 @@ function DestinationCard({
   );
 }
 
-export default DestinationCard;
+export default memo(DestinationCard);

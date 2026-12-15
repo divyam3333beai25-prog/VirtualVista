@@ -125,7 +125,7 @@ function Home() {
                   Custom Package Form
                 </Link>
                 <Link to="/about" className="hero-rubric-link">
-                  📋 View Evaluation Rubrics (30/30)
+                  📋 View Final Evaluation Rubrics (40/40)
                 </Link>
               </div>
             </div>

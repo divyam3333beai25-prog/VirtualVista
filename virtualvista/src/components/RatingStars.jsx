@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 // ============================================================================
 // SYLLABUS REFERENCE: Lectures 25-30 (Components, Props, Conditional Rendering)
 // SYLLABUS REFERENCE: Lectures 1-6 (Accessibility & Semantic UI)
@@ -23,4 +25,4 @@ function RatingStars({ rating = 5.0, maxStars = 5 }) {
   );
 }
 
-export default RatingStars;
+export default memo(RatingStars);

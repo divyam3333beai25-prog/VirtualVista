@@ -38,7 +38,7 @@ function Footer() {
               <li><Link to="/book-trip">Book Custom Trip</Link></li>
               <li><Link to="/cart">Trip Cart & Checkout</Link></li>
               <li><Link to="/favorites">Saved Favorites</Link></li>
-              <li><Link to="/about">Evaluation-II Rubrics</Link></li>
+              <li><Link to="/about">Evaluation-III Rubrics (40/40)</Link></li>
             </ul>
           </nav>
         </div>
@@ -46,16 +46,16 @@ function Footer() {
         <div className="footer-links-group">
           <h3>Syllabus Highlights (1–72)</h3>
           <ul className="footer-links-list">
-            <li><span>✦ React Navigation & Nested Routes</span></li>
-            <li><span>✦ Context API & State Architecture</span></li>
-            <li><span>✦ Redux Toolkit Store & Async Thunks</span></li>
-            <li><span>✦ Form Handling & Validation Strategies</span></li>
+            <li><span>✦ Semantic HTML5, CSS3 &amp; ES6+</span></li>
+            <li><span>✦ React Router, Context API &amp; Redux Toolkit</span></li>
+            <li><span>✦ REST APIs, Async Workflows &amp; Controlled Forms</span></li>
+            <li><span>✦ Vitest + RTL Testing &amp; Code Splitting</span></li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>© {currentYear} VirtualVista • Front End Engineering-II (25CSE0203) Project-Based Evaluation-II</p>
+        <p>© {currentYear} VirtualVista • Front End Engineering-II (25CSE0203) Final Project Evaluation-III</p>
         <p>Explore • Learn • Experience</p>
       </div>
     </footer>

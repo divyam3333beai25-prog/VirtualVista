@@ -48,7 +48,11 @@ function Navbar() {
             Book Trip
           </NavLink>
 
-          <NavLink to="/cart" className={`${getNavLinkClass} cart-nav-link`} onClick={closeMenu}>
+          <NavLink
+            to="/cart"
+            className={({ isActive }) => `${getNavLinkClass({ isActive })} cart-nav-link`}
+            onClick={closeMenu}
+          >
             <span>Cart</span>
             {cartCount > 0 && (
               <span className="cart-badge" aria-label={`${cartCount} items in cart`}>
