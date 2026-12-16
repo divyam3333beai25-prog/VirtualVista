@@ -45,7 +45,6 @@ function Home() {
     return destinations.filter((d) => d.category === activeCategory).slice(0, 3);
   }, [activeCategory]);
 
-  // Featured top 3 bookable tours for the Redux showcase on the home page
   const featuredTours = useMemo(() => tourPackages.slice(0, 3), []);
 
   const handleHeroSearchSubmit = (e) => {
@@ -69,7 +68,7 @@ function Home() {
         image: tour.image
       })
     );
-    showToast(`Added "${tour.title}" to Redux Trip Cart!`, "success");
+    showToast(`Added "${tour.title}" to your trip cart!`, "success");
   };
 
   return (
@@ -85,7 +84,7 @@ function Home() {
             <div className="hero-content">
               <div className="hero-eval-badge">
                 <span className="badge-sparkle">✦</span>
-                <span>Chitkara University • Front End Engineering-II (25CSE0203)</span>
+                <span>Virtual tourism • 16 landmarks • Live weather</span>
               </div>
 
               <h1>
@@ -95,9 +94,8 @@ function Home() {
               </h1>
 
               <p className="hero-description">
-                Immerse yourself in 360° global wonders, track live REST weather forecasts,
-                book curated day passes with <strong>Redux Toolkit</strong>, and customize
-                dream travel packages with real-time validated form components.
+                Immerse yourself in 360° global wonders, track live weather forecasts,
+                book curated day passes, and customize dream travel packages in minutes.
               </p>
 
               {/* Quick Hero Search Input */}
@@ -122,10 +120,10 @@ function Home() {
                   Browse All 16 Landmarks
                 </Link>
                 <Link to="/book-trip" className="secondary-button hero-sub-btn">
-                  Custom Package Form
+                  Plan a Custom Package
                 </Link>
                 <Link to="/about" className="hero-rubric-link">
-                  📋 View Final Evaluation Rubrics (40/40)
+                  About VirtualVista
                 </Link>
               </div>
             </div>
@@ -148,9 +146,9 @@ function Home() {
               <div className="floating-card float-bottom">
                 <span className="float-icon-large">⚡</span>
                 <div>
-                  <span className="float-badge-green">REDUX TOOLKIT ACTIVE</span>
-                  <strong>Centralized Trip Store</strong>
-                  <small>Live Cart Badge & Async Checkout</small>
+                  <span className="float-badge-green">INSTANT BOOKING</span>
+                  <strong>Trip Cart & Checkout</strong>
+                  <small>Promo codes & secure confirmation</small>
                 </div>
               </div>
             </div>
@@ -189,8 +187,8 @@ function Home() {
             <div className="stat-card">
               <span className="stat-icon">⚡</span>
               <div className="stat-data">
-                <strong>Redux Toolkit</strong>
-                <span>Centralized Experience Cart</span>
+                <strong>Instant Cart</strong>
+                <span>Book experiences in one click</span>
               </div>
             </div>
           </div>
@@ -235,10 +233,10 @@ function Home() {
             ================================================================== */}
         <section className="home-experiences-section" aria-label="Bookable Experiences">
           <div className="section-header-center">
-            <p className="section-label">POWERED BY REDUX TOOLKIT</p>
+            <p className="section-label">READY TO BOOK</p>
             <h2>Instant Bookable Experiences</h2>
             <p className="section-subtext">
-              Test Redux state updates right from the homepage: click "Add to Cart" to dispatch an action and watch the Navbar badge update!
+              Add a guided tour to your cart in one click and continue exploring — checkout whenever you are ready.
             </p>
           </div>
 
@@ -278,7 +276,7 @@ function Home() {
 
           <div className="center-action-row" style={{ marginTop: "24px" }}>
             <Link to="/cart" className="secondary-button">
-              Go to Redux Cart & Checkout →
+              Go to Cart & Checkout →
             </Link>
           </div>
         </section>
@@ -300,26 +298,23 @@ function Home() {
             <div className="feature-icon">⛅</div>
             <h3>Live Weather Forecasts</h3>
             <p>
-              Real-time atmospheric conditions fetched asynchronously from the Open-Meteo REST API
-              with native <code>fetch</code> and cleanup.
+              Check current conditions and a 3-day outlook for every destination before you plan your trip.
             </p>
           </article>
 
           <article className="feature-card">
             <div className="feature-icon">🛒</div>
-            <h3>Redux Centralized Store</h3>
+            <h3>Trip Cart &amp; Checkout</h3>
             <p>
-              Clean state architecture with <code>@reduxjs/toolkit</code>, Immer immutability,
-              promotional coupon calculations, and async checkout.
+              Add tours, apply promo codes, adjust traveler counts, and confirm bookings in one place.
             </p>
           </article>
 
           <article className="feature-card">
             <div className="feature-icon">📋</div>
-            <h3>Custom Trip Validation Form</h3>
+            <h3>Custom Travel Packages</h3>
             <p>
-              Single-state controlled forms, touched <code>onBlur</code> error triggers, regex validations,
-              and cross-field date checks.
+              Build a multi-day itinerary with dates, travelers, stay preferences, and special requests.
             </p>
           </article>
 

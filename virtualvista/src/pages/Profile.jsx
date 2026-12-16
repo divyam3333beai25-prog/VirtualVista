@@ -42,11 +42,10 @@ function Profile() {
         <Breadcrumbs />
 
         <header className="page-header">
-          <p className="section-label">PROTECTED TRAVELER DASHBOARD</p>
+          <p className="section-label">TRAVELER DASHBOARD</p>
           <h1>Welcome, {user?.name}!</h1>
           <p>
-            This page is protected by React Router Route Guards. Only authenticated
-            users can access this dashboard.
+            Your saved favorites, active cart experiences, and trip shortcuts live here.
           </p>
         </header>
 

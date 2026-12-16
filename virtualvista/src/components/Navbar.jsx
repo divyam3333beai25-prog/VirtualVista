@@ -66,7 +66,7 @@ function Navbar() {
           </NavLink>
 
           <NavLink to="/about" className={getNavLinkClass} onClick={closeMenu}>
-            About & Syllabus
+            About
           </NavLink>
 
           {isAuthenticated && user ? (

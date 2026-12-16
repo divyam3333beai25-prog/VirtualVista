@@ -53,8 +53,7 @@ function DestinationToursTab() {
         <div>
           <h3>Curated Experiences & Guided Tours in {destination.name}</h3>
           <p>
-            Book guided passes and VIP experiences directly into your centralized
-            Redux Toolkit trip cart.
+            Book guided passes and VIP experiences directly into your trip cart.
           </p>
         </div>
 

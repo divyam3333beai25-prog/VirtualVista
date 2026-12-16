@@ -31,7 +31,7 @@ function Breadcrumbs() {
       case "favorites":
         return "Saved Favorites";
       case "about":
-        return "About & Syllabus";
+        return "About";
       case "login":
         return "Sign In";
       case "profile":

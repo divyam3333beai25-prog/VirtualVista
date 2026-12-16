@@ -271,11 +271,10 @@ function BookTrip() {
         <Breadcrumbs />
 
         <header className="page-header">
-          <p className="section-label">LECTURES 55-66 FORM HANDLING SHOWCASE</p>
+          <p className="section-label">CUSTOM PACKAGES</p>
           <h1>Book a Custom Travel Package</h1>
           <p>
-            Demonstrating advanced controlled components, touched-state error
-            validation, cross-field date checks, and automatic Redux Toolkit cart integration.
+            Choose a destination, dates, and travel style. We will add the package to your trip cart.
           </p>
         </header>
 
@@ -286,12 +285,12 @@ function BookTrip() {
             <p>
               Thank you, <strong>{formData.fullName}</strong>! Your customized trip to{" "}
               <strong>{selectedDestinationInfo?.name}</strong> has been configured with{" "}
-              <strong>{formData.travelers} traveler(s)</strong> and added to your active Redux Cart.
+              <strong>{formData.travelers} traveler(s)</strong> and added to your trip cart.
             </p>
 
             <div className="success-actions">
               <Link to="/cart" className="primary-button">
-                View in Redux Trip Cart →
+                View Trip Cart →
               </Link>
               <button
                 type="button"
@@ -564,9 +563,9 @@ function BookTrip() {
                 </div>
 
                 <div className="viva-evaluator-badge">
-                  <strong>Evaluator Note:</strong>
+                  <strong>Need help?</strong>
                   <p>
-                    This form tests controlled state, touched blur validation, regex patterns, cross-date comparisons, and dispatches to the Redux store upon submission.
+                    Pick dates and travelers to see a live price estimate. Valid packages are added straight to your cart.
                   </p>
                 </div>
               </div>

@@ -110,13 +110,13 @@ function Login() {
 
           {/* Quick Demo Login */}
           <div className="demo-login-box">
-            <p>Evaluating the project? Use one-click guest login:</p>
+            <p>Want a quick look around? Sign in as a guest:</p>
             <button
               type="button"
               className="quick-demo-btn"
               onClick={handleQuickDemoLogin}
             >
-              ⚡ Instant Guest Login (Evaluation Mode)
+              Continue as Guest
             </button>
           </div>
 

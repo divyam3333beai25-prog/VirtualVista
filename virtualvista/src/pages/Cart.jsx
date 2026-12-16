@@ -108,11 +108,10 @@ function Cart() {
         <Breadcrumbs />
 
         <header className="page-header">
-          <p className="section-label">LECTURES 49-54 REDUX TOOLKIT SHOWCASE</p>
+          <p className="section-label">YOUR TRIP</p>
           <h1>Trip Experience Cart & Bookings</h1>
           <p>
-            Centralized state powered by Redux Toolkit (@reduxjs/toolkit) with slice
-            architecture, immutable Immer reducers, and async thunk checkout.
+            Review your selected tours, apply a promo code, and complete checkout when you are ready.
           </p>
         </header>
 
@@ -331,7 +330,6 @@ function Cart() {
                     </button>
                   )}
 
-                  {/* Evaluator Quick Promo Badges */}
                   <div className="quick-promos-hint">
                     <span>Quick Promo Codes:</span>
                     <div className="promo-tags-row">
@@ -378,15 +376,9 @@ function Cart() {
                   )}
                 </button>
 
-                <div className="redux-architecture-box">
-                  <strong>Redux Toolkit Architecture:</strong>
-                  <ul>
-                    <li>Store: <code>configureStore()</code></li>
-                    <li>Slice: <code>cartSlice.js</code></li>
-                    <li>State: Immutable with Immer</li>
-                    <li>Thunk: <code>checkoutBooking</code></li>
-                  </ul>
-                </div>
+                <p className="checkout-secure-note">
+                  Secure checkout • Instant confirmation reference
+                </p>
               </div>
             </aside>
           </div>

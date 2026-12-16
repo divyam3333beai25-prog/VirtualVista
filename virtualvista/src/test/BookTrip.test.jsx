@@ -47,7 +47,7 @@ describe("BookTrip controlled form and validation", () => {
       target: { value: "Aarav Sharma" }
     });
     fireEvent.change(screen.getByLabelText(/Email Address/i), {
-      target: { value: "aarav@chitkara.edu.in" }
+      target: { value: "aarav@example.com" }
     });
     fireEvent.change(screen.getByLabelText(/Phone Number/i), {
       target: { value: "9876543210" }

@@ -137,7 +137,7 @@ function Destination() {
                 `dest-tab-link ${isActive ? "active" : ""}`
               }
             >
-              🎟️ Tours & Bookings (Redux)
+              🎟️ Tours & Bookings
             </NavLink>
 
             <NavLink

@@ -15,9 +15,9 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 // Simulated valid promotional voucher codes
 const PROMO_CODES = {
-  VISTA20: 20, // 20% discount
-  STUDENT10: 10, // 10% student discount
-  CHITKARA15: 15 // 15% campus partner discount
+  VISTA20: 20,
+  STUDENT10: 10,
+  TRAVEL15: 15
 };
 
 // Initial state for the trip shopping cart slice

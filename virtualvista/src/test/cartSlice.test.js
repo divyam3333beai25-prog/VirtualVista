@@ -50,9 +50,9 @@ describe("cartSlice Redux Toolkit unit tests", () => {
   it("applies valid promo codes, rejects invalid codes, and computes selectors accurately", () => {
     let state = cartReducer(undefined, clearCart());
     state = cartReducer(state, addToCart({ ...sampleTour, quantity: 2 }));
-    state = cartReducer(state, applyPromoCode("CHITKARA15"));
+    state = cartReducer(state, applyPromoCode("TRAVEL15"));
 
-    expect(state.promoCode).toBe("CHITKARA15");
+    expect(state.promoCode).toBe("TRAVEL15");
     expect(state.discountPercent).toBe(15);
     expect(state.error).toBeNull();
 
@@ -75,7 +75,7 @@ describe("cartSlice Redux Toolkit unit tests", () => {
     const result = await store.dispatch(
       checkoutBooking({
         travelerName: "Divyam",
-        travelerEmail: "divyam@chitkara.edu.in",
+        travelerEmail: "divyam@example.com",
         totalCharged: 5599
       })
     );
