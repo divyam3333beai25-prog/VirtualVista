@@ -1,4 +1,3 @@
-import { describe, it, expect } from "vitest";
 import { screen, fireEvent, waitFor } from "@testing-library/react";
 import Explore from "../pages/Explore";
 import { renderWithProviders } from "./testUtils";

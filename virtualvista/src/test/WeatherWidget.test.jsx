@@ -1,4 +1,3 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import WeatherWidget from "../components/WeatherWidget";
 
@@ -6,7 +5,7 @@ describe("WeatherWidget REST API states", () => {
   const originalFetch = globalThis.fetch;
 
   beforeEach(() => {
-    vi.restoreAllMocks();
+    jest.restoreAllMocks();
   });
 
   afterEach(() => {
@@ -14,7 +13,7 @@ describe("WeatherWidget REST API states", () => {
   });
 
   it("renders loading state and then success state with 3-day forecast", async () => {
-    globalThis.fetch = vi.fn().mockResolvedValue({
+    globalThis.fetch = jest.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
         current_weather: {
@@ -52,7 +51,7 @@ describe("WeatherWidget REST API states", () => {
     expect(screen.getByText("No Weather Data Available")).toBeInTheDocument();
     expect(screen.getByText(/currently empty for Atlantis/i)).toBeInTheDocument();
 
-    globalThis.fetch = vi.fn().mockResolvedValue({
+    globalThis.fetch = jest.fn().mockResolvedValue({
       ok: true,
       json: async () => ({})
     });
@@ -64,7 +63,7 @@ describe("WeatherWidget REST API states", () => {
   });
 
   it("renders error state on network failure and recovers when clicking Retry Forecast", async () => {
-    globalThis.fetch = vi
+    globalThis.fetch = jest
       .fn()
       .mockRejectedValueOnce(new Error("Network failure"))
       .mockResolvedValueOnce({
